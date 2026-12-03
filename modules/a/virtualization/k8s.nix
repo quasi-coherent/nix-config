@@ -1,15 +1,16 @@
 { a, ... }:
 {
-  a.k8s.homeManager =
-    { pkgs, ... }:
+  a.virtualization.k8s.homeManager =
+    { lib, pkgs, ... }:
     {
       home.packages = with pkgs; [
         ctlptl
-        # kubectl
+        kubectl
         kubectl-neat
         kubectl-validate
         kubectx
-        minikube
+        # https://github.com/NixOS/nixpkgs/pull/555289#issuecomment-7220747522
+        (lib.lowPrio minikube)
         stern
         tilt
       ];
@@ -41,18 +42,16 @@
 
           siteFunctions = {
             k = ''
-              args=()
               if [ -n "$KUBE_NAMESPACE" ]; then
-                  args=("-n" "$KUBE_NAMESPACE")
+                  kubectl -n "$KUBE_NAMESPACE" "$@"
               else
-                  args=("--all-namespaces")
+                  kubectl "$@"
               fi
-              kubectl "''${args[@]}" "$@"
             '';
           };
         };
       };
     };
 
-  our.nix-config.includes = [ a.k8s ];
+  our.nix-config.includes = [ a.virtualization.k8s ];
 }

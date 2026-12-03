@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.vcs.homeManager =
+  a.development.vcs.homeManager =
     { pkgs, ... }:
     {
       home.packages = [ pkgs.difftastic ];
@@ -129,5 +129,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.vcs ];
+  our.nix-config.includes = [ a.development.vcs ];
 }

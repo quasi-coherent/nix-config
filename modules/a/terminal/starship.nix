@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.starship.homeManager =
+  a.terminal.starship.homeManager =
     {
       config,
       lib,
@@ -72,5 +72,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.starship ];
+  our.nix-config.includes = [ a.terminal.starship ];
 }

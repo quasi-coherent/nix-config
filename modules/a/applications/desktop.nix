@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.desktop.darwin =
+  a.application.desktop.darwin =
     {
       pkgs,
       ...
@@ -16,5 +16,5 @@
       environment.systemPackages = [ zoom-bullshit ];
     };
 
-  our.nix-config.includes = [ a.desktop ];
+  our.nix-config.includes = [ a.application.desktop ];
 }

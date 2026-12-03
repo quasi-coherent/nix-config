@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.docker.homeManager =
+  a.virtualization.docker.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
@@ -31,5 +31,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.docker ];
+  our.nix-config.includes = [ a.virtualization.docker ];
 }

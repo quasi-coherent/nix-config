@@ -4,7 +4,7 @@
   ...
 }:
 {
-  a.discord = {
+  a.applications.discord = {
     includes = [
       (den.batteries.unfree [ "discord" ])
       (den.batteries.insecure [ "electron-40.10.5" ])
@@ -24,5 +24,5 @@
     };
   };
 
-  our.nix-config.includes = [ a.discord ];
+  our.nix-config.includes = [ a.applications.discord ];
 }

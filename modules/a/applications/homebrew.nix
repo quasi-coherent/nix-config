@@ -4,7 +4,7 @@
   ...
 }:
 {
-  a.homebrew.darwin =
+  a.applications.homebrew.darwin =
     { config, ... }:
     {
       homebrew = {
@@ -36,5 +36,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.homebrew ];
+  our.nix-config.includes = [ a.applications.homebrew ];
 }

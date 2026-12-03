@@ -4,7 +4,7 @@
   ...
 }:
 {
-  a.nixtools.homeManager =
+  a.programs.nixtools.homeManager =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
@@ -43,5 +43,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.nixtools ];
+  our.nix-config.includes = [ a.programs.nixtools ];
 }

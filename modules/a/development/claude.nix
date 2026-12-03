@@ -4,7 +4,7 @@
   ...
 }:
 {
-  a.claude = {
+  a.development.claude = {
     includes = [
       (den.batteries.unfree [ "claude-code" ])
     ];
@@ -55,5 +55,5 @@
       };
   };
 
-  our.nix-config.includes = [ a.claude ];
+  our.nix-config.includes = [ a.development.claude ];
 }

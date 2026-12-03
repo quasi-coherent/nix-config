@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.aerospace.darwin = {
+  a.applications.aerospace.darwin = {
     services = {
       aerospace = {
         enable = true;
@@ -65,5 +65,5 @@
   };
 
   # I think it's impossible to come up with usable keybindings.
-  our.disabled.includes = [ a.aerospace ];
+  our.disabled.includes = [ a.applications.aerospace ];
 }

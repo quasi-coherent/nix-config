@@ -26,11 +26,6 @@
 
         btop.enable = true;
 
-        devenv = {
-          enable = true;
-          enableZshIntegration = true;
-        };
-
         direnv = {
           enable = true;
           enableZshIntegration = true;
@@ -126,8 +121,9 @@
         zsh.shellAliases = rec {
           l = "eza";
           la = "eza -a";
-          ll = "eza -lahomb --group --group-directories-first --color-scale=all --sort=modified";
+          ll = "eza -lahomb --group --group-directories-first --color-scale=all";
           llg = "${ll} --git";
+          lls = "${ll} --sort=modified";
           ls = "eza";
           lsa = "${la}";
           tree = "eza --tree --git-ignore";

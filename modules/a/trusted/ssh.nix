@@ -1,11 +1,11 @@
 { a, ... }:
 {
-  a.ssh = {
-    homeManager = {
+  a.trusted.ssh = {
+    homeManager = { pkgs, ... }: {
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
-
+        package = pkgs.openssh;
         settings = {
           "*" = {
             AddKeysToAgent = "yes";
@@ -44,5 +44,5 @@
     };
   };
 
-  our.nix-config.includes = [ a.ssh ];
+  our.nix-config.includes = [ a.trusted.ssh ];
 }

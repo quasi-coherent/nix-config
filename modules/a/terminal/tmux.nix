@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.tmux.homeManager =
+  a.terminal.tmux.homeManager =
     {
       config,
       pkgs,
@@ -71,5 +71,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.tmux ];
+  our.nix-config.includes = [ a.terminal.tmux ];
 }

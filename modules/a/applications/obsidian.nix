@@ -4,7 +4,7 @@
   ...
 }:
 {
-  a.obsidian = {
+  a.applications.obsidian = {
     includes = [
       (den.batteries.unfree [
         "obsidian"
@@ -17,5 +17,5 @@
     };
   };
 
-  our.nix-config.includes = [ a.obsidian ];
+  our.nix-config.includes = [ a.applications.obsidian ];
 }

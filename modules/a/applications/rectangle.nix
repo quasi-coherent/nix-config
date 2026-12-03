@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.rectangle = {
+  a.applications.rectangle = {
     homeManager =
       { pkgs, ... }:
       {
@@ -140,5 +140,5 @@
     };
   };
 
-  our.nix-config.includes = [ a.rectangle ];
+  our.nix-config.includes = [ a.applications.rectangle ];
 }

@@ -1,6 +1,6 @@
 { a, ... }:
 {
-  a.zsh.homeManager =
+  a.terminal.zsh.homeManager =
     { config, ... }:
     {
       programs.zsh = {
@@ -85,5 +85,5 @@
       };
     };
 
-  our.nix-config.includes = [ a.zsh ];
+  our.nix-config.includes = [ a.terminal.zsh ];
 }
