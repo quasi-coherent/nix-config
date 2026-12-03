@@ -13,13 +13,13 @@
         imports = [ inputs.stylix.homeModules.stylix ];
         stylix = {
           autoEnable = true;
+          base16Scheme = ./base16-scheme.yaml;
+          enable = true;
           # We track master of both home-manager and stylix, so this is never
           # anything but a big red false alarm for the brief window of time
           # where home-manager is a new version but stylix is still doing this
           # check on the old version until someone replaces a string somewhere.
           enableReleaseChecks = false;
-          base16Scheme = ./base16-scheme.yaml;
-          enable = true;
           fonts = {
             emoji = {
               name = "Beedii Emoji";
