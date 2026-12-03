@@ -5,7 +5,7 @@
   ...
 }:
 {
-  a.disabled.spotify = {
+  a.applications.spotify = {
     includes = [
       (den.batteries.unfree [
         "spotify"
@@ -61,5 +61,5 @@
       };
   };
 
-  our.nix-config.includes = [ a.disabled.spotify ];
+  our.nix-config.includes = [ a.applications.spotify ];
 }
