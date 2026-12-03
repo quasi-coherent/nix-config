@@ -90,7 +90,7 @@
   (completion-category-overrides '((file (styles partial-completion orderless))))
   (orderless-matching-styles '(orderless-literal orderless-prefixes orderless-initialism orderless-regexp))
   (orderless-style-dispatchers '(dmd/orderless-literal-dispatch dmd/orderless-file-ext-dispatch dmd/orderless-beg-or-end-dispatch))
-  (orderless-component-separator 'orderless-escapable-split-on-space))
+  (orderless-component-separator '(orderless-escapable-split ?-)))
 
 (use-package marginalia
   :init
