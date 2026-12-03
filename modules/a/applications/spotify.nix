@@ -30,7 +30,6 @@
           enable = true;
 
           enabledExtensions = with spiceExts; [
-            betterGenres
             groupSession
             history
             loopyLoop

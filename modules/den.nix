@@ -28,6 +28,8 @@
       };
     };
 
+    schema.host.includes = [ den.batteries.user-aspects ];
+
     schema.user = {
       classes = lib.mkDefault [ "homeManager" ];
       includes = [ den.batteries.mutual-provider ];

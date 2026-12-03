@@ -28,11 +28,6 @@
       imports = [ inputs.nix-index-database.homeModules.nix-index ];
 
       programs = {
-        devenv = {
-          enable = true;
-          enableZshIntegration = true;
-        };
-
         nix-index = {
           enable = true;
           enableZshIntegration = true;
