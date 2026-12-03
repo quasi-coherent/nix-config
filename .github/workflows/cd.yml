@@ -6,7 +6,7 @@ concurrency:
 jobs:
   flake-update:
     name: flake-update
-    runs-on: ubuntu-latest
+    runs-on: xcode-27
     steps:
       - name: checkout
         uses: actions/checkout@v6
@@ -17,7 +17,7 @@ jobs:
       - name: flake-update
         uses: ./.github/actions/flake-update
         with:
-          ghPersonalAccessToken: ${{ secrets.GH_PAT }}
+          ghToken: ${{ github.token }}
           gitPgpPassphrase: ${{ secrets.PGP_PASSPHRASE }}
           gitPgpPrivateKey: ${{ secrets.PGP_PRIVATE_KEY }}
 name: cd
@@ -26,5 +26,6 @@ name: cd
     - cron: 0 0 * * 0
   workflow_dispatch: {}
 permissions:
+  actions: write
   contents: write
   pull-requests: write

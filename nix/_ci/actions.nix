@@ -4,8 +4,8 @@ let
     flake-update = {
       description = "Update flake.lock and create PR.";
       inputs = {
-        ghPersonalAccessToken = {
-          description = "GitHub API access token.";
+        ghToken = {
+          description = "GitHub workflow token.";
         };
         gitPgpPassphrase = {
           description = "Passphrase of the PGP private key if enabled.";
@@ -19,7 +19,7 @@ let
         import-pgp
         {
           env = {
-            GH_TOKEN = "\${{ inputs.ghPersonalAccessToken }}";
+            GH_TOKEN = "\${{ inputs.ghToken }}";
             GIT_AUTHOR_EMAIL = "\${{ steps.import-pgp.outputs.email }}";
             GIT_AUTHOR_NAME = "\${{ steps.import-pgp.outputs.name }}";
             GIT_COMMITTER_EMAIL = "\${{ steps.import-pgp.outputs.email }}";

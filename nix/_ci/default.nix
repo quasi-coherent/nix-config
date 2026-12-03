@@ -18,12 +18,17 @@
       };
 
       packages = {
-        dot-github = pkgs.runCommand "dot-github" { } ''
-          mkdir -p $out/.github/actions
-          mkdir -p $out/.github/workflows
-          cp -r ${config.githubActions.actionsDir}/* $out/.github/actions/
-          cp -r ${config.githubActions.workflowsDir}/* $out/.github/workflows/
-        '';
+        dot-github =
+          pkgs.runCommand "dot-github"
+            {
+              nativeBuildInputs = [ pkgs.coreutils ];
+            }
+            ''
+              mkdir -p $out/.github/actions
+              mkdir -p $out/.github/workflows
+              cp -R --no-preserve=mode ${config.githubActions.actionsDir}/* $out/.github/actions/
+              cp -R --no-preserve=mode ${config.githubActions.workflowsDir}/* $out/.github/workflows/
+            '';
 
         gh-flake-update = pkgs.callPackage ./_pkgs/gh-flake-update.nix { };
       };

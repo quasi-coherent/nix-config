@@ -6,7 +6,7 @@ concurrency:
 jobs:
   flake-check:
     name: flake check
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - name: checkout
         uses: actions/checkout@v6
@@ -27,3 +27,4 @@ name: ci
   push:
     branches:
       - master
+  workflow_dispatch: {}

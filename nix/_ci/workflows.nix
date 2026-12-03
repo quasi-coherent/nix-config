@@ -12,7 +12,7 @@ let
     name = "flake-update";
     uses = "./.github/actions/flake-update";
     with_ = {
-      ghPersonalAccessToken = "\${{ secrets.GH_PAT }}";
+      ghToken = "\${{ github.token }}";
       gitPgpPassphrase = "\${{ secrets.PGP_PASSPHRASE }}";
       gitPgpPrivateKey = "\${{ secrets.PGP_PRIVATE_KEY }}";
     };
@@ -30,7 +30,7 @@ let
       inherit concurrency;
       jobs.flake-update = {
         name = "flake-update";
-        runsOn = "ubuntu-latest";
+        runsOn = "xcode-27";
         steps = [
           checkout
           setup
@@ -43,6 +43,7 @@ let
         workflowDispatch = { };
       };
       permissions = {
+        actions = "write";
         contents = "write";
         pull-requests = "write";
       };
@@ -52,7 +53,7 @@ let
       inherit concurrency;
       jobs.flake-check = {
         name = "flake check";
-        runsOn = "macos-26";
+        runsOn = "xcode-27";
         steps = [
           checkout
           setup
@@ -68,12 +69,9 @@ let
       };
       name = "ci";
       on = {
-        pullRequest = {
-          branches = [ "master" ];
-        };
-        push = {
-          branches = [ "master" ];
-        };
+        pullRequest.branches = [ "master" ];
+        push.branches = [ "master" ];
+        workflowDispatch = { };
       };
     };
   };

@@ -39,7 +39,6 @@
           "github_actions_ed25519" = { };
           "github_actions_pgp_passphrase" = { };
           "github_actions_pgp_private_key" = { };
-          "github_personal_access_token" = { };
           "hello" = { };
 
           "id_ed25519" = {
@@ -57,7 +56,6 @@
         templates = {
           "CACHIX_AUTH_TOKEN".content = ''"${config.sops.placeholder.cachix_auth_token}"'';
           "CARGO_REGISTRY_TOKEN".content = ''"${config.sops.placeholder.cratesio_api_token}"'';
-          "GITHUB_API_TOKEN".content = ''"${config.sops.placeholder.github_personal_access_token}"'';
         };
 
         validateSopsFiles = true;

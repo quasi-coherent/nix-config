@@ -15,7 +15,6 @@ let
     let
       # All host/home activation wrapper packages.
       activatePkgs = den.lib.nh.denPackages { fromFlake = true; } pkgs;
-
       fmtt = pkgs.writeShellApplication {
         name = "fmtt";
         text = ''${lib.getExe self'.formatter} "$@"'';
@@ -37,7 +36,6 @@ let
         packages = [
           fmtt
           pkgs.age
-          pkgs.devenv
           pkgs.cachix
           pkgs.flake-edit
           pkgs.git
@@ -110,6 +108,7 @@ let
 in
 {
   inherit perSystem;
+
   imports = [
     ./_ci
     inputs.treefmt-nix.flakeModule
