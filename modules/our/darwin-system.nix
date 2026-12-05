@@ -68,26 +68,29 @@ _: {
             "com.apple.sound.beep.volume" = 0.1;
           };
 
-          # Disable hot corners.
           dock = {
+            autohide = true;
+            mru-spaces = true;
+            show-recents = false;
+            # These have to be set together to enable the gesture.
+            showAppExposeGestureEnabled = true;
+            showMissionControlGestureEnabled = true;
+            static-only = true;
+            tilesize = 32;
+            # Disable hot corners.
             wvous-bl-corner = 1;
             wvous-br-corner = 1;
             wvous-tl-corner = 1;
             wvous-tr-corner = 1;
           };
 
-          dock.autohide = true;
-          # These have to be set together to enable the gesture.
-          dock.showAppExposeGestureEnabled = true;
-          dock.showMissionControlGestureEnabled = true;
-          dock.static-only = true;
-          dock.tilesize = 32;
-
           finder = {
             AppleShowAllExtensions = true;
             AppleShowAllFiles = true;
             FXPreferredViewStyle = "clmv";
             NewWindowTarget = "Computer";
+            ShowPathbar = true;
+            ShowStatusBar = true;
             _FXShowPosixPathInTitle = true;
           };
 

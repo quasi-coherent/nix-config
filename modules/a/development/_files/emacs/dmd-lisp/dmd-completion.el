@@ -87,10 +87,11 @@
   :after consult
   :custom
   (completion-styles '(orderless partial-completion basic))
-  (completion-category-overrides '((file (styles partial-completion orderless))))
+  (completion-category-overrides '((file (styles partial-completion orderless))
+                                   (project-file (styles orderless))))
   (orderless-matching-styles '(orderless-literal orderless-prefixes orderless-initialism orderless-regexp))
   (orderless-style-dispatchers '(dmd/orderless-literal-dispatch dmd/orderless-file-ext-dispatch dmd/orderless-beg-or-end-dispatch))
-  (orderless-component-separator '(orderless-escapable-split ?-)))
+  (orderless-component-separator #'orderless-escapable-split))
 
 (use-package marginalia
   :init
