@@ -20,6 +20,7 @@ jobs:
           ghToken: ${{ github.token }}
           gitPgpPassphrase: ${{ secrets.PGP_PASSPHRASE }}
           gitPgpPrivateKey: ${{ secrets.PGP_PRIVATE_KEY }}
+    timeout-minutes: 90
 name: cd
 "on":
   schedule:

@@ -6,6 +6,22 @@
 {
   a.programs.nixtools.homeManager =
     { pkgs, ... }:
+    let
+      # There is nothing that lets you look up a path by name.
+      #
+      # Example usage:
+      # ```
+      # > $ nix-drv-path nixpkgs#cowsay
+      # /nix/store/zs4lr0z1vba0qdbk6sdvwsx55dxmf99m-cowsay-3.8.4.drv
+      # ```
+      nix-drv-path = pkgs.writeShellApplication {
+        name = "nix-drv-path";
+        runtimeInputs = [ pkgs.jq ];
+        text = ''
+          nix derivation show '$@' | jq -r 'keys[0]'
+        '';
+      };
+    in
     {
       home.packages = with pkgs; [
         deadnix
@@ -13,6 +29,7 @@
         manix
         nh
         nix-diff
+        nix-drv-path
         nix-du
         nix-inspect
         nix-melt

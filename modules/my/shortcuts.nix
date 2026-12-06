@@ -1,6 +1,11 @@
 {
   my.shortcuts.homeManager =
-    { config, ... }:
+    {
+      config,
+      lib,
+      aliases,
+      ...
+    }:
     {
       programs = {
         nnn.bookmarks = {
@@ -24,7 +29,8 @@
             cdg = "cd ~vc";
             cdgh = "cd ~ghub";
             cdgl = "cd ~glab";
-          };
+          }
+          // (lib.mkMerge aliases);
         };
       };
 

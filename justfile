@@ -19,16 +19,16 @@ reload *args:
     nix build .#devShells.{{system}}.default {{args}}
 
 # Activate a new home configuration only
-home *args:
-  {{username}}@{{hostname}} switch --ask --show-activation-logs {{args}}
+home user=username host=hostname *args:
+  {{user}}@{{host}} switch --ask {{args}}
 
 # Build host configuration
 build host=hostname *args:
-  {{hostname}} build {{args}}
+  {{host}} build {{args}}
 
 # Activate host configuration
 switch host=hostname *args:
-    {{hostname}} switch --ask --show-activation-logs {{args}}
+    {{host}} switch --ask {{args}}
 
 # Clean up all generations and gcroots except direnv gcroots
 clean *args:

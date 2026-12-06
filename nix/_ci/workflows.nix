@@ -36,6 +36,7 @@ let
           setup
           flake-update
         ];
+        timeoutMinutes = 90;
       };
       name = "cd";
       on = {

@@ -2,6 +2,7 @@
   flake-edit,
   gh,
   git,
+  just,
   writeShellApplication,
 }:
 writeShellApplication {
@@ -10,6 +11,7 @@ writeShellApplication {
     flake-edit
     git
     gh
+    just
   ];
   text = ''
     branch="flake-update-$(date '+%F')"
@@ -20,8 +22,8 @@ writeShellApplication {
       echo "$title"
       echo -ne "\n\n\n"
       echo '```shell'
-      echo '> $ nix flake update'
-      nix flake update 2>&1
+      echo '> $ just build hemlock --json -tLu'
+      nix develop -c just build hemlock --json -tLu 2>&1
       echo '> $ flake-edit follow'
       flake-edit follow 2>&1
       echo '```'
@@ -37,6 +39,7 @@ writeShellApplication {
 
     git status -s | grep 'M ' | cut -d 'M' -f 2 | xargs git add
     git commit -F /tmp/commit-message.md --no-signoff --no-verify --no-edit --cleanup=verbatim
+
     git push origin "$branch:$branch" --force
 
     gh pr create --label automated \
@@ -45,7 +48,5 @@ writeShellApplication {
       --body-file /tmp/commit-message.md \
       --title "$title" \
       --head "$branch" | tee /tmp/pr-url
-
-    gh workflow run ci.yml --ref "$branch"
   '';
 }

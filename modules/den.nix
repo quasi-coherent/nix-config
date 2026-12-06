@@ -23,6 +23,10 @@
     };
 
     quirks = {
+      aliases = {
+        description = "Aliases to commands collected from aspects.";
+      };
+      # TODO(dmd): https://den.denful.dev/guides/quirk-recipes/#the-recipe-2
       nixpkgs-overlays = {
         description = "Overlays for nixpkgs collected from aspects.";
       };

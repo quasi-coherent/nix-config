@@ -22,6 +22,9 @@
         our.theme
       ];
 
+      # Since https://github.com/denful/den/issues/694 this needs explicit
+      # permission on hosts to accept; see ./hosts.nix's includes where this is
+      # declared.
       provides.to-hosts = _: {
         darwin.users.users.daniel.openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBgWmNMzpX3gRErytAME4KH+i00AYMeZ7JXJnKt21dm4"

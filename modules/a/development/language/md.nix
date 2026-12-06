@@ -1,5 +1,6 @@
 { a, ... }:
 {
+  a.markdown.aliases = [ { "glow" = "glow --pager"; } ];
   a.markdown.homeManager =
     { pkgs, ... }:
     {
@@ -8,6 +9,5 @@
         marksman
       ];
     };
-
   our.nix-config.includes = [ a.markdown ];
 }
