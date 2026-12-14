@@ -21,9 +21,7 @@ let
   setup = {
     name = "setup";
     uses = "./.github/actions/setup";
-    with_ = {
-      cachixAuthToken = "\${{ secrets.CACHIX_AUTH_TOKEN }}";
-    };
+    with_.cachixAuthToken = "\${{ secrets.CACHIX_AUTH_TOKEN }}";
   };
   workflows = {
     cd = {

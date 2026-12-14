@@ -12,6 +12,7 @@
           "linear"
           "orion"
           "slack"
+          "vorssaint"
         ];
 
         enable = true;

@@ -1,6 +1,6 @@
 username := `whoami`
 hostname := `hostname -s`
-system := `nix-instantiate --raw --strict --eval -E builtins.currentSystem`
+system := `nix-instantiate --eval -E builtins.currentSystem`
 
 # Show available commands
 help:

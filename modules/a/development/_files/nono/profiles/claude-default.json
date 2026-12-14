@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "name": "claude-default",
+    "version": "0.1.0",
+    "description": "Default claude-code profile"
+  },
+  "command_policies": {
+    "commands": {
+      "age": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "sops": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "cachix": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "darwin-rebuild": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "home-manager": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "sudo": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "aws": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "az": {
+        "from": {
+          "session": "deny"
+        }
+      },
+      "gh": {
+        "from": {
+          "session": "deny"
+        }
+      }
+    }
+  }
+}

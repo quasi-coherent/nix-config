@@ -2,14 +2,12 @@
   my.gitconfig.homeManager =
     { config, ... }:
     {
-      home.file = {
-        ".ssh/allowed_signers" = {
-          target = ".ssh/allowed_signers";
+      home.file.".ssh/allowed_signers" = {
+        target = ".ssh/allowed_signers";
 
-          text = ''
-            d.michael.donohue@gmail.com namespaces="git" ${builtins.readFile ./public_keys/signing_ed25519.pub}
-          '';
-        };
+        text = ''
+          d.michael.donohue@gmail.com namespaces="git" ${builtins.readFile ./public_keys/signing_ed25519.pub}
+        '';
       };
 
       programs =

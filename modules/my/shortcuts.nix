@@ -23,14 +23,18 @@
             vc = "${config.home.homeDirectory}/dd/git";
           };
 
-          shellAliases = {
-            cdc = "cd ~cfg";
-            cdd = "cd ~dd";
-            cdg = "cd ~vc";
-            cdgh = "cd ~ghub";
-            cdgl = "cd ~glab";
-          }
-          // (lib.mkMerge aliases);
+          shellAliases = lib.mkMerge (
+            [
+              {
+                cdc = "cd ~cfg";
+                cdd = "cd ~dd";
+                cdg = "cd ~vc";
+                cdgh = "cd ~ghub";
+                cdgl = "cd ~glab";
+              }
+            ]
+            ++ aliases
+          );
         };
       };
 

@@ -2,11 +2,15 @@
 {
   a.programs.files.homeManager =
     { pkgs, ... }:
+    let
+      json-pretty = pkgs.writeShellScriptBin "json-pretty" "${pkgs.jq}/bin/jq '.'";
+    in
     {
       home.packages = with pkgs; [
         cosign
         graphviz # graph file tools
         jless
+        json-pretty
         minisign
         ouch # compression/decompression
         pandoc

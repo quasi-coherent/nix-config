@@ -4,15 +4,9 @@ let
     flake-update = {
       description = "Update flake.lock and create PR.";
       inputs = {
-        ghToken = {
-          description = "GitHub workflow token.";
-        };
-        gitPgpPassphrase = {
-          description = "Passphrase of the PGP private key if enabled.";
-        };
-        gitPgpPrivateKey = {
-          description = "PGP private key if enabled.";
-        };
+        ghToken.description = "GitHub workflow token.";
+        gitPgpPassphrase.description = "Passphrase of the PGP private key if enabled.";
+        gitPgpPrivateKey.description = "PGP private key if enabled.";
       };
       name = "flake-update";
       runs.steps = [
@@ -32,11 +26,7 @@ let
     };
     setup = {
       description = "Setup for git, toolchain, and cachix.";
-      inputs = {
-        cachixAuthToken = {
-          description = "Cachix auth token with read/write permissions.";
-        };
-      };
+      inputs.cachixAuthToken.description = "Cachix auth token with read/write permissions.";
       name = "setup";
       runs.steps = [
         install-nix
@@ -67,9 +57,7 @@ let
   install-nix = {
     name = "install-nix";
     uses = "cachix/install-nix-action@v30";
-    with_ = {
-      nix_path = "nixpkgs=channel:nixos-unstable";
-    };
+    with_.nix_path = "nixpkgs=channel:nixos-unstable";
   };
 in
 {

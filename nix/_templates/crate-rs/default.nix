@@ -28,12 +28,10 @@ let
       src = craneLib.cleanCargoSource ./.;
     in
     {
-      checks = {
-        lint = craneLib.cargoClippy {
-          inherit cargoArtifacts pname version;
-          inherit (args) src strictDeps;
-          cargoClippyExtraArgs = "--keep-going -- -Dwarnings";
-        };
+      checks.lint = craneLib.cargoClippy {
+        inherit cargoArtifacts pname version;
+        inherit (args) src strictDeps;
+        cargoClippyExtraArgs = "--keep-going -- -Dwarnings";
       };
       devShells.default = craneLib.devShell {
         RUST_SRC_PATH = "${rust-stable.rust-src}/lib/rustlib/src/rust/library";

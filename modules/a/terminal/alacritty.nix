@@ -3,31 +3,26 @@
   a.terminal.alacritty.homeManager =
     { config, ... }:
     {
-      programs = {
-        alacritty = {
-          enable = true;
+      programs.alacritty = {
+        enable = true;
 
-          settings = {
-            # Start in tmux.
-            env.TERM = "tmux-256color";
+        settings = {
+          general.import = [
+            "${config.xdg.configHome}/alacritty/alacritty.common.toml"
+            "${config.xdg.configHome}/alacritty/keybindings.toml"
+          ];
 
-            general.import = [
-              "${config.xdg.configHome}/alacritty/alacritty.common.toml"
-              "${config.xdg.configHome}/alacritty/keybindings.toml"
-            ];
+          terminal = {
+            osc52 = "CopyPaste";
 
-            terminal = {
-              osc52 = "CopyPaste";
+            shell = {
+              args = [
+                "-l"
+                "-c"
+                "${config.programs.tmux.package}/bin/tmux new -As tmux"
+              ];
 
-              shell = {
-                args = [
-                  "-l"
-                  "-c"
-                  "${config.programs.tmux.package}/bin/tmux new -As tmux"
-                ];
-
-                program = "${config.programs.zsh.package}/bin/zsh";
-              };
+              program = "${config.programs.zsh.package}/bin/zsh";
             };
           };
         };

@@ -1,7 +1,9 @@
 {
   inputs = {
-    flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs-lib";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    flake-parts = {
+      inputs.nixpkgs-lib.follows = "nixpkgs-lib";
+      url = "github:hercules-ci/flake-parts";
+    };
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixpkgs-lib.follows = "nixpkgs";
     pyproject = {

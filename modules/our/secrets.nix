@@ -30,32 +30,28 @@
         defaultSopsFile = ./secrets.yaml;
 
         secrets = {
-          "anthropic_api_key" = { };
-          "cachix_auth_token" = { };
-          "cloudflared_token" = { };
-          "cratesio_api_token" = { };
-          "gh_cachix" = { };
-          "gh_limavm_cachix" = { };
-          "github_actions_ed25519" = { };
-          "github_actions_pgp_passphrase" = { };
-          "github_actions_pgp_private_key" = { };
-          "hello" = { };
+          anthropic_api_key = { };
+          cachix_auth_token = { };
+          cloudflared_token = { };
+          cratesio_api_token = { };
+          gh_cachix = { };
+          gh_limavm_cachix = { };
+          github_actions_ed25519 = { };
+          github_actions_pgp_passphrase = { };
+          github_actions_pgp_private_key = { };
+          hello = { };
 
-          "id_ed25519" = {
-            path = "${config.home.homeDirectory}/.ssh/id_ed25519";
-          };
+          id_ed25519.path = "${config.home.homeDirectory}/.ssh/id_ed25519";
 
-          "lichess_oauth_token" = { };
-          "openai_api_key" = { };
+          lichess_oauth_token = { };
+          openai_api_key = { };
 
-          "signing_ed25519" = {
-            path = "${config.home.homeDirectory}/.ssh/signing_ed25519";
-          };
+          signing_ed25519.path = "${config.home.homeDirectory}/.ssh/signing_ed25519";
         };
 
         templates = {
-          "CACHIX_AUTH_TOKEN".content = ''"${config.sops.placeholder.cachix_auth_token}"'';
-          "CARGO_REGISTRY_TOKEN".content = ''"${config.sops.placeholder.cratesio_api_token}"'';
+          CACHIX_AUTH_TOKEN.content = ''"${config.sops.placeholder.cachix_auth_token}"'';
+          CARGO_REGISTRY_TOKEN.content = ''"${config.sops.placeholder.cratesio_api_token}"'';
         };
 
         validateSopsFiles = true;

@@ -21,20 +21,16 @@
               ${pkgs.findutils}/bin/find /nix/var/nix/gcroots -xtype l -delete || true
             '';
 
-            serviceConfig = {
-              StartCalendarInterval = [
-                {
-                  Hour = 3;
-                  Minute = 30;
-                  Weekday = 0; # Sunday
-                }
-              ];
-            };
+            serviceConfig.StartCalendarInterval = [
+              {
+                Hour = 3;
+                Minute = 30;
+                Weekday = 0; # Sunday
+              }
+            ];
           };
 
-          nix-daemon = {
-            serviceConfig.Nice = -10;
-          };
+          nix-daemon.serviceConfig.Nice = -10;
         };
 
         nix.settings.trusted-users = [

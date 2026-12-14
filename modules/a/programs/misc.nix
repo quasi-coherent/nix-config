@@ -7,7 +7,6 @@
         "1password-cli"
       ])
     ];
-
     homeManager =
       { pkgs, ... }:
       {
@@ -21,9 +20,10 @@
           yt-dlp.enable = true;
         };
       };
-
-    darwin.programs._1password.enable = true;
-    darwin.programs._1password-gui.enable = true;
+    darwin.programs = {
+      _1password.enable = true;
+      _1password-gui.enable = true;
+    };
   };
 
   our.nix-config.includes = [ a.programs.misc ];

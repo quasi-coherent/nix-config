@@ -1,8 +1,10 @@
 _: {
   our.darwin-system.darwin =
     {
+      lib,
       pkgs,
       inputs',
+      nixpkgs-overlays,
       ...
     }:
     {
@@ -37,7 +39,8 @@ _: {
           LC_ALL = "en_US.UTF-8";
         };
       };
-
+      # Collect contributions to the den quirk `nixpkgs-overlays`.
+      nixpkgs.overlays = lib.unique nixpkgs-overlays;
       security.pam.services.sudo_local = {
         enable = true;
         # Allow auth to survive between session boundaries.

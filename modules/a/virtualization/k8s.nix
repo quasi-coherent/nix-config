@@ -40,15 +40,13 @@
             kns = "${kctl} get namespaces";
           };
 
-          siteFunctions = {
-            k = ''
-              if [ -n "$KUBE_NAMESPACE" ]; then
-                  kubectl -n "$KUBE_NAMESPACE" "$@"
-              else
-                  kubectl "$@"
-              fi
-            '';
-          };
+          siteFunctions.k = ''
+            if [ -n "$KUBE_NAMESPACE" ]; then
+                kubectl -n "$KUBE_NAMESPACE" "$@"
+            else
+                kubectl "$@"
+            fi
+          '';
         };
       };
     };

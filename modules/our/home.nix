@@ -4,6 +4,7 @@ _: {
       config,
       lib,
       pkgs,
+      nixpkgs-overlays,
       ...
     }:
     let
@@ -16,6 +17,8 @@ _: {
         json.enable = false;
         manpages.enable = false;
       };
+      # Collect contributions to the den quirk `nixpkgs-overlays`.
+      nixpkgs.overlays = lib.unique nixpkgs-overlays;
       programs.home-manager.enable = true;
       xdg = {
         binHome = "${home}/.bin";

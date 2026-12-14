@@ -1,10 +1,6 @@
 {
   description = "nix-config";
   inputs = {
-    claude = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:sadjow/claude-code-nix?ref=v2.1.290";
-    };
     darwin = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-darwin/nix-darwin";
@@ -27,8 +23,10 @@
       url = "github:hercules-ci/flake-parts";
     };
     github-actions = {
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
       url = "github:synapdeck/github-actions-nix";
     };
     home-manager = {
@@ -36,14 +34,13 @@
       url = "github:nix-community/home-manager";
     };
     import-tree.url = "github:vic/import-tree";
-    # llm-agents = {
-    #   url = "github:numtide/llm-agents.nix";
-    #   inputs = {
-    #     nixpkgs.follows = "nixpkgs";
-    #     treefmt-nix.follows = "treefmt-nix";
-    #     flake-parts.follows = "flake-parts";
-    #   };
-    # };
+    llm-agents = {
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
+      url = "github:numtide/llm-agents.nix";
+    };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-index-database = {
       inputs.nixpkgs.follows = "nixpkgs";

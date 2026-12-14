@@ -37,11 +37,11 @@
         nixpkgs.overlays = [ inputs.fenix.overlays.default ];
       };
 
-    os = {
-      nix.settings.substituters = [
+    os.nix.settings = {
+      substituters = [
         "http://fenix.cachix.org"
       ];
-      nix.settings.trusted-public-keys = [
+      trusted-public-keys = [
         "fenix.cachix.org-1:ecJhr+RdYEdcVgUkjruiYhjbBloIEGov7bos90cZi0Q="
       ];
     };

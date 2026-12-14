@@ -61,6 +61,11 @@ let
           pedantix = {
             enable = true;
             settings = {
+              attrs = {
+                flatten = true;
+                merge = true;
+                name-style = "identifier";
+              };
               format-after-sort = true;
               formatter = "nixfmt";
               lets.sort = true;
@@ -89,20 +94,22 @@ let
           typos.enable = true;
         };
         projectRootFile = ".git/config";
-        settings.formatter.flake-edit = {
-          options = [
-            "--non-interactive"
-            "--no-lock"
-            "follow"
+        settings = {
+          formatter.flake-edit = {
+            options = [
+              "--non-interactive"
+              "--no-lock"
+              "follow"
+            ];
+            command = pkgs.flake-edit;
+            includes = [ "flake.nix" ];
+          };
+          global.exclude = [
+            ".direnv/"
+            "modules/our/*.yaml"
+            "modules/our/public_keys/*"
           ];
-          command = pkgs.flake-edit;
-          includes = [ "flake.nix" ];
         };
-        settings.global.exclude = [
-          ".direnv/"
-          "modules/our/*.yaml"
-          "modules/our/public_keys/*"
-        ];
       };
     };
 in
