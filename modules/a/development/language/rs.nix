@@ -34,9 +34,7 @@
           ]
           ++ nightly;
 
-        nixpkgs.overlays = [ inputs.fenix.overlays.default ];
       };
-
     os.nix.settings = {
       substituters = [
         "http://fenix.cachix.org"
@@ -45,6 +43,7 @@
         "fenix.cachix.org-1:ecJhr+RdYEdcVgUkjruiYhjbBloIEGov7bos90cZi0Q="
       ];
     };
+    nixpkgs-overlays = _: [ inputs.fenix.overlays.default ];
   };
 
   our.nix-config.includes = [ a.rust ];
