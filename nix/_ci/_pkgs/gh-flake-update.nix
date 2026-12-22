@@ -22,8 +22,8 @@ writeShellApplication {
       echo "$title"
       echo -ne "\n\n\n"
       echo '```shell'
-      echo '> $ just build hemlock --json -tLu'
-      nix develop -c just build hemlock --json -tLu 2>&1
+      echo '> $ just build hemlock-ci --json -tLu'
+      nix develop -c just build hemlock-ci --json -tLu 2>&1
       echo '> $ flake-edit follow'
       flake-edit follow 2>&1
       echo '```'
