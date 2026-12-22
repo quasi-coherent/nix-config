@@ -9,9 +9,9 @@
     # softwareupdate --install-rosetta --agree-to-license
     # ```
     nix-rosetta-builder = {
-      onDemand = true;
       cores = 8;
       memory = "12GiB";
+      onDemand = true;
     };
   };
 }
