@@ -1,5 +1,4 @@
 {
-  flake-edit,
   gh,
   git,
   just,
@@ -8,7 +7,6 @@
 writeShellApplication {
   name = "gh-flake-update";
   runtimeInputs = [
-    flake-edit
     git
     gh
     just
@@ -21,11 +19,13 @@ writeShellApplication {
     (
       echo "$title"
       echo -ne "\n\n\n"
-      echo '```shell'
-      echo '> $ just build hemlock-ci --json -tLu'
-      nix develop -c just build hemlock-ci --json -tLu 2>&1
-      echo '> $ flake-edit follow'
-      flake-edit follow 2>&1
+      echo '```console'
+      echo '> $ just update-all'
+      nix develop -c just update-all 2>&1
+      echo '> $ ci-darwin --json -tLu'
+      nix develop -c ci-darwin --json -tLu 2>&1
+      echo '> $ ci-hm --json -tLu'
+      nix develop -c ci-hm --json -tLu 2>&1
       echo '```'
       echo -ne "\n\n\n"
     ) | tee /tmp/commit-message.md

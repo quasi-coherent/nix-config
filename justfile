@@ -18,10 +18,6 @@ ck *args:
 reload *args:
     nix build .#devShells.{{system}}.default {{args}}
 
-# Activate a new home configuration only
-home user=username host=hostname *args:
-  {{user}}@{{host}} switch --ask {{args}}
-
 # Build host configuration
 build host=hostname *args:
   {{host}} build {{args}}

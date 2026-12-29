@@ -5,6 +5,16 @@
   ...
 }:
 {
+  # Home config to build in CI/CD.
+  den.aspects.ci-hm.includes = [
+    our.home
+    our.nix-config
+    our.nix-config._.stable-emacs
+    # our.nix-config._.latest-emacs # latest git master
+    our.nix-settings
+    our.theme
+  ];
+
   den.aspects.daniel = {
     includes = [
       den.batteries.primary-user

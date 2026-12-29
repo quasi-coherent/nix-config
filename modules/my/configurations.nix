@@ -1,9 +1,12 @@
 {
   den = {
-    homes.aarch64-darwin."daniel@hemlock" = { };
+    homes.aarch64-darwin = {
+      ci-hm = { };
+      "daniel@hemlock" = { };
+    };
     hosts.aarch64-darwin = {
+      ci-darwin = { };
       hemlock.users.daniel = { };
-      hemlock-ci.users.daniel = { };
     };
   };
 }
